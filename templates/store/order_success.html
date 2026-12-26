@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Order placed | Pop Market{% endblock %}
+{% block content %}
+<div class="empty success">
+  <div class="empty-emoji">🎉</div>
+  <h2>Order #{{ order.id }} is confirmed</h2>
+  <p>Thanks, {{ order.full_name }}! We'll ship to {{ order.address }}, {{ order.city }} {{ order.postal_code }}.</p>
+  <ul class="receipt">
+    {% for i in order.items.all %}<li><span>{{ i.quantity }} × {{ i.name }}</span><span>₹{{ i.subtotal|floatformat:"0" }}</span></li>{% endfor %}
+    <li class="total"><span>Total</span><span>₹{{ order.total|floatformat:"0" }}</span></li>
+  </ul>
+  <a href="{% url 'home' %}" class="btn btn-sun big">Keep shopping</a>
+  <a href="{% url 'orders' %}" class="btn btn-ghost big">View my orders</a>
+</div>
+{% endblock %}

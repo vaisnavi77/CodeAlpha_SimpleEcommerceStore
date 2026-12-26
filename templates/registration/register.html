@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sign up | Pop Market{% endblock %}
+{% block content %}
+<div class="auth panel">
+  <h1>Create your account</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit" class="btn btn-mint big block">Sign up</button>
+  </form>
+  <p class="muted center">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+{% if show_hero %}
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Shop the good stuff, skip the boring.</h1>
+    <p>Gadgets, home finds, fashion and games picked to make your day a little brighter. Fast delivery, easy checkout.</p>
+    <a href="#products" class="btn btn-sun big">Start shopping</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <span class="blob b1">🎧</span><span class="blob b2">👟</span><span class="blob b3">🕹️</span>
+    <span class="blob b4">☕</span><span class="blob b5">🎒</span>
+  </div>
+</section>
+{% endif %}
+
+<section id="products">
+  <div class="filters">
+    <div class="pills">
+      <a href="{% url 'home' %}{% if q %}?q={{ q }}{% endif %}" class="pill {% if not active_category %}active{% endif %}">All</a>
+      {% for c in categories %}
+        <a href="?category={{ c.slug }}{% if q %}&q={{ q }}{% endif %}" class="pill {% if active_category == c.slug %}active{% endif %}">{{ c.name }}</a>
+      {% endfor %}
+    </div>
+    <form method="get" class="sort">
+      {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+      {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+      <label for="sort">Sort by</label>
+      <select id="sort" name="sort" onchange="this.form.submit()">
+        <option value="new" {% if sort == 'new' %}selected{% endif %}>Newest</option>
+        <option value="low" {% if sort == 'low' %}selected{% endif %}>Price: low to high</option>
+        <option value="high" {% if sort == 'high' %}selected{% endif %}>Price: high to low</option>
+        <option value="name" {% if sort == 'name' %}selected{% endif %}>Name</option>
+      </select>
+    </form>
+  </div>
+
+  {% if q %}<p class="result-note">{{ products|length }} result{{ products|length|pluralize }} for “{{ q }}”</p>{% endif %}
+
+  {% if products %}
+  <div class="grid">
+    {% for p in products %}{% include "store/_card.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-emoji">🔍</div>
+    <h2>No products found</h2>
+    <p>Try a different search or <a href="{% url 'home' %}">browse everything</a>.</p>
+    <p class="hint">No products at all? Run <code>python manage.py seed</code> to add samples.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

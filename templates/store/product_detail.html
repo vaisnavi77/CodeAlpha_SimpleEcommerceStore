@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | Pop Market{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{% url 'home' %}">Shop</a> / <a href="{% url 'home' %}?category={{ product.category.slug }}">{{ product.category.name }}</a> / {{ product.name }}</nav>
+
+<section class="detail" style="--h: {{ product.hue }}">
+  <div class="detail-art">
+    {% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<span class="emoji huge">{{ product.emoji }}</span>{% endif %}
+  </div>
+  <div class="detail-info">
+    <span class="cat-name">{{ product.category.name }}</span>
+    <h1>{{ product.name }}</h1>
+    <p class="detail-price">₹{{ product.price|floatformat:"0" }}</p>
+    <p class="detail-desc">{{ product.description }}</p>
+    <p class="stock {% if product.stock == 0 %}out{% elif product.stock < 5 %}low{% endif %}">
+      {% if product.stock == 0 %}Sold out{% elif product.stock < 5 %}Only {{ product.stock }} left, order soon{% else %}In stock, ships in 2 days{% endif %}
+    </p>
+    <form method="post" action="{% url 'cart_add' product.id %}" class="add-form buy-row">{% csrf_token %}
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Decrease">−</button>
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="Quantity">
+        <button type="button" data-step="1" aria-label="Increase">+</button>
+      </div>
+      <button type="submit" class="btn btn-coral big" {% if product.stock == 0 %}disabled{% endif %}>Add to cart</button>
+    </form>
+    <ul class="perks">
+      <li>🚚 Free delivery over ₹999</li>
+      <li>↩️ 7-day easy returns</li>
+      <li>🔒 Secure checkout</li>
+    </ul>
+  </div>
+</section>
+
+{% if related %}
+<h2 class="section-title">You might also like</h2>
+<div class="grid">
+  {% for p in related %}{% include "store/_card.html" %}{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

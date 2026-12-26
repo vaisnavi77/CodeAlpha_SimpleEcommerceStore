@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My orders | Pop Market{% endblock %}
+{% block content %}
+<h1 class="page-title">My orders</h1>
+{% for o in orders %}
+<div class="panel order">
+  <div class="order-head">
+    <strong>Order #{{ o.id }}</strong>
+    <span class="status status-{{ o.status }}">{{ o.get_status_display }}</span>
+    <span class="muted">{{ o.created|date:"d M Y, H:i" }}</span>
+    <strong class="push">₹{{ o.total|floatformat:"0" }}</strong>
+  </div>
+  <ul class="receipt">
+    {% for i in o.items.all %}<li><span>{{ i.quantity }} × {{ i.name }}</span><span>₹{{ i.subtotal|floatformat:"0" }}</span></li>{% endfor %}
+  </ul>
+</div>
+{% empty %}
+<div class="empty">
+  <div class="empty-emoji">📦</div>
+  <h2>No orders yet</h2>
+  <p>When you place an order it will show up here.</p>
+  <a href="{% url 'home' %}" class="btn btn-coral big">Start shopping</a>
+</div>
+{% endfor %}
+{% endblock %}
